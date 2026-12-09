@@ -4,7 +4,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Version](https://img.shields.io/badge/version-Alpha%202-orange)
-![Build](https://img.shields.io/badge/build-a2--2909-informational)
+![Build](https://img.shields.io/badge/build-a3--0312-informational)
 [![Release](https://img.shields.io/badge/release-Alpha1.0-blue)](https://github.com/Green-glitch-cmyk/PrismOS/releases/tag/Alpha1.0)
 ![Status](https://img.shields.io/badge/status-active-success)
 
