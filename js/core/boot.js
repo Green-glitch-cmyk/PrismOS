@@ -2,21 +2,20 @@ const BootScreen = {
     totalDuration: 5000,   // ровно 5 сек
     stages: [
         { label: 'Инициализация ядра…',           at: 0     },
-        { label: 'Проверка оборудования…',         at: 0.12  },
-        { label: 'Загрузка драйверов…',            at: 0.25  },
-        { label: 'Запуск оконного менеджера…',     at: 0.40  },
-        { label: 'Загрузка приложений…',           at: 0.55  },
+        { label: 'Проверка оборудования…',        at: 0.12  },
+        { label: 'Загрузка драйверов…',           at: 0.25  },
+        { label: 'Запуск оконного менеджера…',    at: 0.40  },
+        { label: 'Загрузка приложений…',          at: 0.55  },
         { label: 'Восстановление рабочего стола…', at: 0.70  },
-        { label: 'Подготовка интерфейса…',         at: 0.83  },
-        { label: 'Почти готово…',                  at: 0.93  },
-        { label: 'Готово',                         at: 1.00  },
+        { label: 'Подготовка интерфейса…',        at: 0.83  },
+        { label: 'Почти готово…',                 at: 0.93  },
+        { label: 'Готово',                        at: 1.00  },
     ],
 
     init: function() {
         this.el     = document.getElementById('boot-screen');
-        this.bar    = document.getElementById('boot-progress-bar');
         this.status = document.getElementById('boot-status');
-        if (!this.el || !this.bar || !this.status) return;
+        if (!this.el || !this.status) return;
         this.run();
     },
 
@@ -26,9 +25,6 @@ const BootScreen = {
 
         const tick = (now) => {
             const t = Math.min(1, (now - start) / total);
-
-            // Прогресс-бар
-            this.bar.style.width = (t * 100).toFixed(1) + '%';
 
             // Текст этапа
             let current = this.stages[0];

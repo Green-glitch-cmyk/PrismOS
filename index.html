@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrismOS alpha 1</title>
-    <meta name="description" content="PrismOS — Alpha 1">
+    <title>PrismOS alpha 3</title>
+    <meta name="description" content="PrismOS — Alpha 3">
     <meta name="author" content="PrismOS Team">
     <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -20,11 +20,13 @@
                 <i class="fas fa-cube"></i>
             </div>
             <div class="boot-title">PrismOS</div>
-            <div class="boot-version">Alpha 2</div>
+            <div class="boot-version">Alpha 3</div>
 
-            <div class="boot-progress">
-                <div class="boot-progress-bar" id="boot-progress-bar"></div>
-            </div>
+            <div class="loading-wrapper">
+				<div class="circle"></div>
+				<div class="circle"></div>
+				<div class="circle"></div>
+			</div>
 
             <div class="boot-status" id="boot-status">Загрузка…</div>
         </div>
@@ -49,29 +51,27 @@
             
             <!-- Бета-текст в правом нижнем углу -->
             <p id="beta-text">
-                PrismOS Alpha 2<br>
-                Сборка a2-2909<br>
+                PrismOS Alpha 3<br>
+                Сборка a3-0312<br>
             </p>
         </div>
         <div id="taskbar">
-            <!-- Слева: Пуск, Поиск, Корзина (закреплённые) -->
-            <div class="tb-pinned">
-                <button class="tb-btn tb-start" id="start-button" title="Пуск">
-                    ⬜ 
-                </button>
-                <button class="tb-btn tb-search" id="tb-search" title="Поиск">
-                    <i class="fas fa-search"></i>
-                </button>
-                <button class="tb-btn" id="tb-taskview" title="Представление задач">
-                    <i class="fas fa-table-columns"></i>
-                </button>
-                <button class="tb-btn" id="tb-explorer" title="Проводник">
-                    <i class="fas fa-folder"></i>
-                </button>
+            <!-- Центр: Пуск + значки -->
+            <div class="tb-center">
+                <div class="tb-pinned">
+                    <button class="tb-btn tb-start" id="start-button" title="Пуск">
+                        ⬜ 
+                    </button>
+                    <button class="tb-btn" id="tb-taskview" title="Представление задач">
+                        <i class="fas fa-table-columns"></i>
+                    </button>
+                    <button class="tb-btn" id="tb-explorer" title="Проводник">
+                        <i class="fas fa-folder"></i>
+                    </button>
+                </div>
+                <!-- Открытые приложения -->
+                <div class="taskbar-apps" id="taskbarApps"></div>
             </div>
-
-            <!-- Открытые приложения -->
-            <div class="taskbar-apps" id="taskbarApps"></div>
 
             <!-- Справа: трей -->
             <div class="tb-tray">
@@ -98,12 +98,43 @@
     <div id="toast-container"></div>
     <div id="modal-backdrop"></div>
 
+    <!-- Меню Пуск -->
+    <div id="start-menu" class="start-menu hidden">
+        <div class="start-menu__search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="start-search-input" placeholder="Поиск приложений...">
+        </div>
+        <div class="start-menu__left">
+            <div class="start-menu__section-title">Закреплённые</div>
+            <div class="start-menu__pinned" id="start-pinned"></div>
+            <div class="start-menu__section-title">Все приложения</div>
+            <div class="start-menu__all-apps" id="start-all-apps"></div>
+        </div>
+        <div class="start-menu__right">
+            <div class="start-menu__user">
+                <div class="start-menu__avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="start-menu__user-info">
+                    <div class="start-menu__username" id="start-username">Пользователь</div>
+                    <div class="start-menu__user-role">Admin</div>
+                </div>
+            </div>
+            <div class="start-menu__power">
+                <button class="start-menu__power-btn" id="start-power" title="Выключение">
+                    <i class="fas fa-power-off"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="js/utils/helpers.js"></script>
     <script src="js/utils/clock.js"></script>
-    <script src="js/core/sounds.js"></script>        <!-- ← новый -->
-    <script src="js/core/ui.js"></script>             <!-- ← новый -->
+    <script src="js/core/sounds.js"></script>
+    <script src="js/core/ui.js"></script>
     <script src="js/core/boot.js"></script>
     <script src="js/core/contextMenu.js"></script>
+    <script src="js/core/startMenu.js"></script>
     <script src="js/core/taskbarManager.js"></script>
     <script src="js/core/windowManager.js"></script>
     <script src="js/core/desktopManager.js"></script>

@@ -6,13 +6,18 @@ const TaskbarManager = {
         // Кнопки в закреплённой зоне
         const startBtn = document.getElementById('start-button');
         if (startBtn) {
-            startBtn.addEventListener('click', () => AppLauncher.launch('explorer'));
+            startBtn.addEventListener('click', () => {
+                if (typeof StartMenu !== 'undefined') {
+                    StartMenu.toggle();
+                }
+            });
         }
         const searchBtn = document.getElementById('tb-search');
         if (searchBtn) {
             searchBtn.addEventListener('click', () => {
-                // Заглушка — потом сюда придёт меню Пуск с поиском
-                UI.notify('Поиск появится в Alpha 3', { type: 'info' });
+                if (typeof StartMenu !== 'undefined') {
+                    StartMenu.open();
+                }
             });
         }
         const explorerBtn = document.getElementById('tb-explorer');

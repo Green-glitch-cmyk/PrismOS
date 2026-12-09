@@ -33,7 +33,7 @@ const CalculatorApp = {
             const btn = document.createElement('button');
             btn.className = 'btn-metro';
             btn.textContent = label;
-            btn.style.cssText = 'padding:12px; font-size:18px; width:100%;';
+            btn.style.cssText = 'padding:12px; font-size:25px; width:100%;';
 
             btn.addEventListener('click', () => {
                 if (label === 'C') { expr = ''; update(); return; }

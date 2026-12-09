@@ -41,7 +41,7 @@
 
 .win-explorer__tab.active {
     background: #fff;
-    border-bottom-color: #0078d7;
+    border-bottom-color: var(--accent);
     font-weight: 600;
 }
 
@@ -98,7 +98,7 @@
     font-size: 12px;
 }
 
-.win-explorer__crumb:hover { background: #e6f0fa; }
+.win-explorer__crumb:hover { background: #f0f0f0; }
 
 .win-explorer__crumb-sep {
     color: #999;
@@ -126,7 +126,7 @@
 }
 
 .win-explorer__search input:focus {
-    border-color: #0078d7;
+    border-color: var(--accent);
 }
 
 .win-explorer__search i {
@@ -185,7 +185,7 @@
 }
 
 .win-explorer__tree-item.active {
-    background: #cfe4fa;
+    background: #ececec;
 }
 
 .win-explorer__tree-item i {
@@ -266,11 +266,11 @@
 }
 
 .win-files-table tbody tr:hover {
-    background: #e6f0fa;
+    background: #f5f5f5;
 }
 
 .win-files-table tbody tr.selected {
-    background: #cfe4fa;
+    background: #ececec;
 }
 
 .win-files-table tbody td {

@@ -24,4 +24,16 @@ const Sounds = {
     startup: function() { this.play('startup', 0.5); },
     error:   function() { this.play('error',   0.5); },
     notify:  function() { this.play('notify',  0.4); },
+    button:  function() { this.play('button',  0.4); },
+
+    _init: function() {
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button, .btn-metro, [role="button"], .win-settings__item, .win-explorer__tab, .win-explorer__tree-item, .win-explorer__crumb, .win-explorer__nav-btn, .context-menu-item, .modal-btn, .taskbar-item, .desktop-icon');
+            if (btn) {
+                this.button();
+            }
+        }, true);
+    },
 };
+
+document.addEventListener('DOMContentLoaded', () => Sounds._init());

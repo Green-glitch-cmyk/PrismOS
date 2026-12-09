@@ -1,0 +1,281 @@
+/* ============================================================
+   МЕНЮ ПУСК — в стиле Windows 11
+   ============================================================ */
+
+.start-menu {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 640px;
+    height: 580px;
+    background: var(--surface-dark-2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 200;
+    color: #e0e0e0;
+    font-size: 13px;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.start-menu.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.start-menu.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(10px);
+}
+
+/* ----- Поиск ----- */
+.start-menu__search {
+    padding: 16px 20px 12px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.start-menu__search i {
+    position: absolute;
+    left: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.start-menu__search input {
+    width: 100%;
+    padding: 10px 16px 10px 36px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #e0e0e0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.start-menu__search input::placeholder {
+    color: #888;
+}
+
+.start-menu__search input:focus {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.08);
+}
+
+/* ----- Основной контент ----- */
+.start-menu__content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* ----- Левая колонка ----- */
+.start-menu__left {
+    flex: 1;
+    padding: 0 20px 16px;
+    overflow-y: auto;
+}
+
+.start-menu__section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ccc;
+    margin: 12px 0 10px;
+    padding-left: 4px;
+}
+
+.start-menu__section-title:first-child {
+    margin-top: 4px;
+}
+
+/* Закреплённые приложения — сетка */
+.start-menu__pinned {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.start-menu__pinned-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border: none;
+    background: transparent;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.start-menu__pinned-item:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.start-menu__pinned-item:active {
+    background: rgba(255,255,255,0.12);
+}
+
+.start-menu__pinned-item i {
+    font-size: 28px;
+    color: var(--accent);
+    transition: transform 0.15s var(--ease);
+}
+
+.start-menu__pinned-item:hover i {
+    transform: scale(1.1);
+}
+
+/* Все приложения — список */
+.start-menu__all-apps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.start-menu__app-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border: none;
+    background: transparent;
+    color: #d0d0d0;
+    font-family: inherit;
+    font-size: 13px;
+    width: 100%;
+    text-align: left;
+}
+
+.start-menu__app-item:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.start-menu__app-item i {
+    font-size: 16px;
+    width: 24px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* ----- Правая колонка ----- */
+.start-menu__right {
+    width: 200px;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    flex-shrink: 0;
+}
+
+.start-menu__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: default;
+}
+
+.start-menu__user:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.start-menu__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-contrast);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.start-menu__user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.start-menu__username {
+    font-weight: 600;
+    font-size: 13px;
+    color: #e0e0e0;
+}
+
+.start-menu__user-role {
+    font-size: 11px;
+    color: #888;
+}
+
+.start-menu__power-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background 0.12s, color 0.12s;
+    align-self: center;
+}
+
+.start-menu__power-btn:hover {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+}
+
+/* ----- Скроллбар ----- */
+.start-menu__left::-webkit-scrollbar,
+.start-menu__all-apps::-webkit-scrollbar {
+    width: 6px;
+}
+
+.start-menu__left::-webkit-scrollbar-thumb,
+.start-menu__all-apps::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+}
+
+.start-menu__left::-webkit-scrollbar-thumb:hover,
+.start-menu__all-apps::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* ----- Адаптация ----- */
+@media (max-width: 768px) {
+    .start-menu {
+        width: 90vw;
+        height: 80vh;
+        bottom: 44px;
+    }
+    .start-menu__right {
+        display: none;
+    }
+}

@@ -5,8 +5,8 @@
 .win-settings {
     display: flex;
     height: 100%;
-    background: #f2f2f2;
-    color: #1a1a1a;
+    background: var(--surface-alt);
+    color: var(--text);
     font-size: 14px;
     overflow: hidden;
 }
@@ -15,15 +15,15 @@
 .win-settings__nav {
     width: 280px;
     flex-shrink: 0;
-    background: #f7f7f7;
-    border-right: 1px solid #e0e0e0;
+    background: #fafafa;
+    border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
     padding-bottom: 12px;
 }
 
-.win-settings__nav-header {
+.win-settings__nav-h header {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -68,8 +68,8 @@
 }
 
 .win-settings__search input:focus {
-    border-color: #0078d7;
-    box-shadow: 0 0 0 1px #0078d7;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
 }
 
 .win-settings__search i {
@@ -132,7 +132,7 @@
     top: 6px;
     bottom: 6px;
     width: 3px;
-    background: #0078d7;
+    background: var(--accent);
     border-radius: 0 2px 2px 0;
 }
 
@@ -197,7 +197,7 @@
 .win-settings__bar > span {
     display: block;
     height: 100%;
-    background: #d68f2e;
+    background: var(--accent);
     border-radius: 3px;
 }
 
@@ -241,9 +241,9 @@
 }
 
 .win-checkbox input:checked + .win-checkbox__box {
-    background: #d68f2e;
-    border-color: #b87718;
-    color: #fff;
+    background: var(--accent);
+    border-color: #c9a10c;
+    color: var(--accent-contrast);
 }
 
 /* Слайдер */
@@ -264,17 +264,17 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #d68f2e;
+    background: var(--accent);
     border: none;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
 .win-slider::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #d68f2e;
+    background: var(--accent);
     border: none;
     cursor: pointer;
 }
@@ -311,7 +311,7 @@
 }
 
 .win-toggle input:checked + .win-toggle__track {
-    background: #d68f2e;
+    background: var(--accent);
 }
 
 .win-toggle input:checked + .win-toggle__track::after {

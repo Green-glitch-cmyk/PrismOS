@@ -4,8 +4,8 @@ const AboutApp = {
 
     getContent: function() {
         const username = localStorage.getItem('prismos.username') || 'Пользователь';
-        const build = 'a2-2909';
-        const version = 'Alpha 2';
+        const build = 'a3-0512';
+        const version = 'Alpha 3';
 
         return `
             <div style="

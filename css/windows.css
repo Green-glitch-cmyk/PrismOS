@@ -2,42 +2,33 @@
     position: absolute;
     min-width: 400px;
     min-height: 200px;
-    background: #f0f0f0;
-    border: 2px solid #2b2b2b;
-    border-radius: 8px;
-    box-shadow:
-        0 12px 28px rgba(0,0,0,0.55),
-        0 2px 6px rgba(0,0,0,0.4),
-        0 1px 0 rgba(255,255,255,0.6) inset;
+    background: var(--surface);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-pop);
     display: flex;
     flex-direction: column;
-    color: #1a1a1a;
+    color: var(--text);
     resize: both;
     overflow: hidden;
     z-index: 10;
-    transform-style: preserve-3d;
-    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+    transition: box-shadow .18s var(--ease);
 }
 
 .window:hover {
-    transform: translateY(-2px) translateZ(0);
-    box-shadow:
-        0 18px 40px rgba(0,0,0,0.6),
-        0 2px 8px rgba(0,0,0,0.4),
-        0 1px 0 rgba(255,255,255,0.6) inset;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
 }
 
 .window-header {
-    background: linear-gradient(180deg, #333 0%, #1a1a1a 100%);
-    color: white;
+    background: var(--surface-dark);
+    color: var(--text-inverse);
     padding: 8px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: grab;
-    border-bottom: 2px solid #0a0a0a;
-    border-radius: 6px 6px 0 0;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
+    border-bottom: 1px solid #000;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
     flex-shrink: 0;
 }
 
@@ -47,8 +38,9 @@
 
 .window-title {
     font-weight: 600;
-    font-size: 16px;
+    font-size: 12px;
     letter-spacing: 0.3px;
+    text-transform: uppercase;
 }
 
 .window-controls {
@@ -78,12 +70,10 @@
 .window-body {
     padding: 16px 20px;
     flex: 1;
-    background: #fafafa;
+    background: var(--surface);
     overflow: auto;
-    border: 2px solid #bbb;
-    border-top: none;
-    border-radius: 0 0 6px 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08) inset;
+    border: none;
+    border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
 }
 
 .hidden {
